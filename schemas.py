@@ -33,6 +33,7 @@ class CustomerResponse(BaseModel):
     id: int
     full_name: str
     email: EmailStr
+    phone: Optional[str] = None
     role: str
 
     model_config = ConfigDict(from_attributes=True)

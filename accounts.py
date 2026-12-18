@@ -333,6 +333,12 @@ def get_transaction_history(
             "transaction_id": transaction.id,
             "type": transaction.transaction_type,
             "amount": str(transaction.amount),
+            "direction": (
+                "in"
+                if transaction.to_account_id == account.id
+                and transaction.from_account_id != account.id
+                else "out"
+            ),
             "description": transaction.description,
             "date": transaction.created_at
         }

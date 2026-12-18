@@ -67,6 +67,19 @@ def test_register_and_login(client):
     assert wrong.status_code == 401
 
 
+def test_get_current_customer_profile(client):
+    headers = register_and_login(client)
+
+    response = client.get("/auth/me", headers=headers)
+    assert response.status_code == 200
+    data = response.json()
+    assert data["full_name"] == "Test User"
+    assert data["email"] == "test@example.com"
+    assert "password_hash" not in data
+
+    assert client.get("/auth/me").status_code == 401
+
+
 def test_accounts_require_login(client):
     assert client.get("/accounts/my-accounts").status_code == 401
     assert client.post("/accounts/create").status_code == 401
@@ -109,8 +122,9 @@ def test_deposit_withdraw_and_history(client):
         headers=headers,
     )
     assert history.status_code == 200
-    types = [item["type"] for item in history.json()]
-    assert types == ["withdrawal", "deposit"]
+    items = history.json()
+    assert [item["type"] for item in items] == ["withdrawal", "deposit"]
+    assert [item["direction"] for item in items] == ["out", "in"]
 
 
 def test_transfer_between_customers(client):

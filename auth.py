@@ -6,7 +6,8 @@ from sqlalchemy.orm import Session
 
 from database import get_db
 from models import Customer
-from schemas import CustomerCreate
+from dependencies import get_current_customer
+from schemas import CustomerCreate, CustomerResponse
 from security import hash_password, verify_password, create_access_token
 
 
@@ -116,3 +117,12 @@ def login_customer(
         "access_token": access_token,
         "token_type": "bearer"
     }
+
+
+# ==========================================
+# CURRENT CUSTOMER PROFILE
+# ==========================================
+
+@router.get("/me", response_model=CustomerResponse)
+def get_me(customer: Customer = Depends(get_current_customer)):
+    return customer

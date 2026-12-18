@@ -10,6 +10,7 @@ A secure banking management REST API built with FastAPI and PostgreSQL.
 - Deposit, withdraw and transfer money
 - Safe transfers with row locks (no double spending)
 - Transaction history per account
+- OBSIDIAN frontend (React + Tailwind CSS) with login, register, dashboard, transfer and profile pages
 - Automatic database table creation on startup
 - Alembic database migrations
 - Interactive API docs at `/docs`
@@ -17,6 +18,7 @@ A secure banking management REST API built with FastAPI and PostgreSQL.
 ## Tech Stack
 
 - **Backend:** Python, FastAPI, SQLAlchemy
+- **Frontend:** React, Vite, Tailwind CSS, React Router, Lucide icons
 - **Database:** PostgreSQL (`psycopg` driver)
 - **Auth:** JWT (`PyJWT`), `passlib` + bcrypt
 - **Migrations:** Alembic
@@ -35,6 +37,7 @@ ATM/
 ├── dependencies.py      # Current customer (JWT) dependency
 ├── security.py          # Password hashing and JWT helpers
 ├── migrations/          # Alembic migrations
+├── frontend/            # OBSIDIAN React + Tailwind frontend
 ├── tests/               # API tests (use SQLite, no PostgreSQL needed)
 ├── legacy/              # Old command-line ATM scripts (not used by the API)
 ├── .env.example         # Example environment variables
@@ -91,6 +94,22 @@ Tables are created automatically on startup. You can also use Alembic:
 alembic upgrade head
 ```
 
+### 5. Run the OBSIDIAN frontend
+
+Open a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. Register a user, then open your first bank account.
+
+The frontend calls `http://127.0.0.1:8000` by default. To change it, copy
+`frontend/.env.example` to `frontend/.env` and edit `VITE_API_URL`.
+The backend allows the frontend through CORS (`FRONTEND_ORIGINS` in `.env`).
+
 ## API Endpoints
 
 | Method | Endpoint                                   | Auth | Description                |
@@ -99,6 +118,7 @@ alembic upgrade head
 | GET    | `/health`                                  | No   | Health check (checks DB)   |
 | POST   | `/auth/register`                           | No   | Register a customer        |
 | POST   | `/auth/login`                              | No   | Login and get a JWT token  |
+| GET    | `/auth/me`                                 | Yes  | Current customer profile   |
 | POST   | `/accounts/create`                         | Yes  | Create a bank account      |
 | GET    | `/accounts/my-accounts`                    | Yes  | List your accounts         |
 | POST   | `/accounts/{account_number}/deposit`       | Yes  | Deposit money              |
