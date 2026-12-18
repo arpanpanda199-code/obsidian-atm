@@ -1,0 +1,40 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Test cache and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Database files
+*.db
+*.sqlite3
+
+# Frontend
+node_modules/
+dist/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Database backups
+*.bak
+*.backup
+
+# OS files
+.DS_Store
+Thumbs.db

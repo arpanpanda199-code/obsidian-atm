@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+python-dotenv
+passlib[bcrypt]
+bcrypt==4.0.1
+PyJWT
+python-multipart
+email-validator
+pytest
+httpx
+alembic
